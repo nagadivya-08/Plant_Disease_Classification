@@ -1,0 +1,402 @@
+PHASE 1.1 — AGRI-FOUNDATION-145K DATASET INSPECTION REPORT
+========================================================================
+Dataset Path (from dataset_config.AGRI_DATASET_PATH): E:\Datasets\agri_foundation_v1
+Inspection Mode: Read-only (no files modified, copied, or moved)
+
+1. SUMMARY STATISTICS
+------------------------------------------------------------------------
+Total directories:             435
+Total files (all):             289,507
+Total image files:             144,751
+Total size (all files):        9.72 GB (10,435,098,222 bytes)
+Inaccessible files/folders:    0
+Archive files (.zip/.tar/...): 0
+Class folders under data/:     215
+Rows in metadata.csv:          144,751
+Files under .cache/huggingface:144,754
+
+2. FILE EXTENSIONS BREAKDOWN
+------------------------------------------------------------------------
+  .metadata       144,753 files   (15.03 MB)
+  .jpg            144,747 files   (9.68 GB)
+  .png                  4 files   (791.66 KB)
+  .csv                  1 files   (26.55 MB)
+  .md                   1 files   (3.44 KB)
+  <no_ext>              1 files   (1.00 B)
+
+Note: All 144,753 .metadata files and 1 <no_ext> (.gitignore) file reside inside
+.cache\huggingface\upload\ (Hugging Face upload cache, NOT dataset annotations).
+
+3. DIRECTORY STRUCTURE (TOP LEVELS)
+------------------------------------------------------------------------
+agri_foundation_v1/
+├── metadata.csv               (26.55 MB, 144,751 rows)
+├── README.md                  (3.44 KB)
+├── data/                      (215 class subdirectories, 144,751 images)
+│   ├── apple_black_rot/       (2,654 .jpg)
+│   ├── ...                    (213 more class directories)
+│   └── zucchini_zucchini_yellow_mosaic_virus/ (95 .jpg)
+└── .cache/                    (Hugging Face cache, 144,754 files, 0 images)
+    └── huggingface/upload/data/<class>/<image>.metadata
+
+Directory count by depth: {'0': 1, '1': 2, '2': 216, '3': 1, '4': 1, '5': 215}
+
+4. IMAGE FILES & FORMAT CHECK
+------------------------------------------------------------------------
+JPEG images (.jpg): 144,747
+PNG images (.png):  4
+All 4 PNG files found:
+  - data\citrus_canker\plantwild_image-00534.png | format=PNG, mode=RGB, size=[509, 384]
+  - data\citrus_canker\plantwild_image-00535.png | format=PNG, mode=RGB, size=[508, 380]
+  - data\pepper_bell_healthy\plantvillage_image-00709.png | format=PNG, mode=RGBA, size=[256, 256]
+  - data\tomato_septoria_spot\plantdoc_image-00135.png | format=PNG, mode=RGBA, size=[355, 240]
+Note: 2 of the 4 PNG files use RGBA mode (4 channels), which must be converted
+to RGB during future preprocessing.
+
+Representative JPG samples:
+  - data\apple_black_rot\new_plant_diseases_image-00001.jpg | format=JPEG, mode=RGB, size=[256, 256]
+  - data\cassava_mosaic_disease\cassava_image-00001.jpg | format=JPEG, mode=RGB, size=[800, 600]
+  - data\garlic_garlic_rust\plantseg_image-00001.jpg | format=JPEG, mode=RGB, size=[1200, 2129]
+  - data\potato_late_blight\new_plant_diseases_image-00002.jpg | format=JPEG, mode=RGB, size=[256, 256]
+  - data\zucchini_zucchini_yellow_mosaic_virus\plantseg_image-00001.jpg | format=JPEG, mode=RGB, size=[1080, 1440]
+
+5. METADATA FILES
+------------------------------------------------------------------------
+  - metadata.csv (27,842,309 bytes, 144,751 data rows)
+    Columns: ['filename', 'label', 'crop', 'disease', 'source', 'path', 'release_path']
+  - README.md (3,522 bytes, dataset card)
+No XML, JSON, JSONL, TXT, or YAML annotation files were found.
+
+metadata.csv source provenance distribution (8 unique sources):
+  - new_plant_diseases       69,953
+  - cassava                  21,397
+  - plantvillage             20,624
+  - plantwild                11,942
+  - plantseg                 10,983
+  - wheat                     6,308
+  - plantdoc                  2,560
+  - tomatoleaf                  984
+
+metadata.csv crop distribution (17 unique values):
+  - tomato                   29,219
+  - cassava                  21,397
+  - unknown                  12,197
+  - apple                    11,354
+  - corn                     10,592
+  - grape                    10,202
+  - potato                    8,026
+  - wheat                     6,308
+  - pepper                    5,589
+  - peach                     5,225
+  - cherry                    5,057
+  - strawberry                4,959
+  - soybean                   3,562
+  - squash                    2,968
+  - blueberry                 2,938
+  - raspberry                 2,645
+  - orange                    2,513
+
+metadata.csv disease unique values: 265
+metadata.csv label unique values:   215
+
+Sample metadata.csv rows (first 3):
+  {"filename": "image-00001.jpg", "label": "pepper_bell_bacterial_spot", "crop": "pepper", "disease": "bell_bacterial_spot", "source": "plantvillage", "path": "PlantVillage_processed/pepper_bell_bacterial_spot/image-00001.jpg", "release_path": "data/pepper_bell_bacterial_spot/plantvillage_image-00001.jpg"}
+  {"filename": "image-00003.jpg", "label": "pepper_bell_bacterial_spot", "crop": "pepper", "disease": "bell_bacterial_spot", "source": "plantvillage", "path": "PlantVillage_processed/pepper_bell_bacterial_spot/image-00003.jpg", "release_path": "data/pepper_bell_bacterial_spot/plantvillage_image-00003.jpg"}
+  {"filename": "image-00005.jpg", "label": "pepper_bell_bacterial_spot", "crop": "pepper", "disease": "bell_bacterial_spot", "source": "plantvillage", "path": "PlantVillage_processed/pepper_bell_bacterial_spot/image-00005.jpg", "release_path": "data/pepper_bell_bacterial_spot/plantvillage_image-00005.jpg"}
+
+6. SEGMENTATION MASKS & ANNOTATIONS
+------------------------------------------------------------------------
+Segmentation masks present: NONE.
+Leaf masks present:         NONE.
+Disease-region masks:       NONE.
+Severity grade labels:      NONE.
+Bounding boxes / polygons:  NONE.
+Task supported directly:    Image-level classification (with source provenance).
+
+IMPORTANT PROVENANCE NOTE:
+metadata.csv lists 10,983 images with source='plantseg' across 121 labels
+(e.g., citrus_citrus_canker: 388, wheat_wheat_stripe_rust: 328, apple_scab: 251).
+None of those 121 labels contain 'beet' or 'rye'. Therefore, these images appear
+to come from a different PlantSeg release than E:\Datasets\plant_seg.
+
+7. EXISTING DATASET SPLITS
+------------------------------------------------------------------------
+Explicit train/val/test folders: NONE.
+Split column in metadata.csv:    NONE.
+Informational: 261 tomatoleaf rows retain '/train/' and 6 retain '/test/' in their
+original source 'path' column, but no unified dataset split exists.
+
+8. COMPLETE CLASS FOLDER LIST & IMAGE COUNTS (215 CLASSES)
+------------------------------------------------------------------------
+Min images/class: 1, Median: 112, Max: 13158
+
+  apple_black_rot                                                  2,654
+  apple_cedar_rust                                                 2,200
+  apple_healthy                                                    3,034
+  apple_mosaic_virus                                                 178
+  apple_rust                                                         391
+  apple_scab                                                       2,897
+  banana                                                             243
+  banana_banana_anthracnose                                           69
+  banana_banana_black_streak                                          85
+  banana_banana_black_streak_banana_black_sigatoka_()                 74
+  banana_banana_bunchy_top                                           142
+  banana_banana_cigar_end_rot                                         57
+  banana_banana_cordana_spot                                          51
+  banana_banana_panama_disease                                        63
+  banana_panama_disease                                              149
+  basil                                                              588
+  basil_basil_downy_mildew                                            63
+  basil_downy_mildew                                                  23
+  bean                                                               257
+  bean_bean_halo_blight                                               56
+  bean_bean_mosaic_virus                                              57
+  bean_bean_rust                                                     114
+  bean_halo_blight                                                    56
+  bean_mosaic_virus                                                   64
+  bean_rust                                                           46
+  blueberry_anthracnose                                               40
+  blueberry_botrytis_blight                                           36
+  blueberry_healthy                                                2,662
+  blueberry_mummy_berry                                               46
+  blueberry_rust                                                     112
+  blueberry_scorch                                                    42
+  broccoli                                                           269
+  broccoli_broccoli_alternaria_spot                                   62
+  broccoli_broccoli_downy_mildew                                      29
+  broccoli_broccoli_ring_spot                                         10
+  broccoli_downy_mildew                                               36
+  cabbage                                                            457
+  cabbage_alternaria_spot                                             64
+  cabbage_cabbage_alternaria_spot                                     56
+  cabbage_cabbage_black_rot                                          122
+  cabbage_cabbage_black_rot_bing_-_copy                                1
+  cabbage_cabbage_downy_mildew                                        84
+  carrot_carrot_alternaria_blight                                     60
+  carrot_carrot_cavity_spot                                           72
+  carrot_carrot_cercospora_blight_bing                                17
+  carrot_cavity_spot                                                   2
+  cassava_bacterial_blight                                         1,087
+  cassava_brown_streak_disease                                     2,189
+  cassava_green_mottle                                             2,386
+  cassava_healthy                                                  2,577
+  cassava_mosaic_disease                                          13,158
+  cauliflower                                                        192
+  cauliflower_alternaria_spot                                         37
+  cauliflower_cauliflower_alternaria_spot                             45
+  cauliflower_cauliflower_bacterial_soft_rot                          33
+  celery                                                             210
+  celery_anthracnose                                                  15
+  celery_celery_anthracnose                                           29
+  celery_celery_early_blight                                          36
+  celery_early_blight                                                 16
+  cherry_(including_sour)_healthy                                  2,282
+  cherry_(including_sour)_powdery_mildew                           2,104
+  cherry_healthy                                                     338
+  cherry_powdery_mildew                                              108
+  cherry_spot                                                        225
+  citrus_canker                                                      140
+  citrus_citrus_canker                                               388
+  citrus_citrus_greening_disease                                     133
+  citrus_greening_disease                                            104
+  coffee                                                             138
+  coffee_coffee_berry_blotch                                         112
+  coffee_coffee_black_rot                                              6
+  coffee_coffee_brown_eye_spot                                        14
+  coffee_coffee_rust                                                 159
+  coffee_rust                                                         28
+  corn_(maize)_cercospora_spot_gray_spot                           2,052
+  corn_(maize)_common_rust                                         2,384
+  corn_(maize)_healthy                                             2,324
+  corn_(maize)_northern_blight                                     2,385
+  corn_blight                                                        189
+  corn_gray_spot                                                     260
+  corn_healthy                                                       156
+  corn_northern_blight                                               208
+  corn_rust                                                          342
+  corn_smut                                                          292
+  cucumber                                                           345
+  cucumber_angular_spot                                               68
+  cucumber_bacterial_wilt                                             35
+  cucumber_cucumber_angular_spot                                     182
+  cucumber_cucumber_bacterial_wilt                                   108
+  cucumber_cucumber_powdery_mildew                                   185
+  cucumber_powdery_mildew                                             44
+  eggplant                                                           240
+  eggplant_cercospora_spot                                            23
+  eggplant_eggplant_cercospora_spot                                   57
+  eggplant_eggplant_phomopsis_fruit_rot                               46
+  eggplant_eggplant_phytophthora_blight                               33
+  garlic                                                             227
+  garlic_blight                                                       53
+  garlic_garlic_blight                                                92
+  garlic_garlic_rust                                                 106
+  garlic_rust                                                         46
+  ginger                                                             175
+  ginger_ginger_sheath_blight                                         66
+  ginger_ginger_spot                                                  25
+  ginger_sheath_blight                                                19
+  ginger_spot                                                         55
+  grape_black_rot                                                  2,641
+  grape_blight_(isariopsis_spot)                                   2,152
+  grape_downy_mildew                                                 388
+  grape_esca_(black_measles)                                       2,400
+  grape_healthy                                                    2,384
+  grape_spot                                                          99
+  grape_vine_roll_disease                                             67
+  grape_vine_vine_roll_disease                                        71
+  lettuce                                                            242
+  lettuce_downy_mildew                                                31
+  lettuce_lettuce_downy_mildew                                        82
+  lettuce_lettuce_mosaic_virus                                        39
+  lettuce_mosaic_virus                                                52
+  maple                                                              316
+  maple_maple_tar_spot                                               113
+  maple_tar_spot                                                      25
+  orange_haunglongbing_(citrus_greening)                           2,513
+  peach_anthracnose                                                   13
+  peach_bacterial_spot                                             2,297
+  peach_brown_rot                                                    170
+  peach_curl                                                         235
+  peach_healthy                                                    2,427
+  peach_rust_bing                                                      8
+  peach_scab                                                          75
+  pepper_,_bell_bacterial_spot                                     1,394
+  pepper_,_bell_healthy                                            1,008
+  pepper_bell                                                        295
+  pepper_bell_bacterial_spot                                         997
+  pepper_bell_bell_bacterial_spot                                     70
+  pepper_bell_bell_blossom_end_rot                                   109
+  pepper_bell_bell_frogeye_spot                                       29
+  pepper_bell_bell_powdery_mildew                                     27
+  pepper_bell_healthy                                              1,478
+  pepper_bell_spot                                                   182
+  plum                                                               323
+  plum_plum_bacterial_spot                                            16
+  plum_plum_brown_rot                                                 76
+  plum_plum_pocket_disease                                            57
+  plum_plum_pox_virus                                                 32
+  plum_plum_rust                                                      34
+  plum_pocket_disease                                                 18
+  potato_early_blight                                              2,748
+  potato_healthy                                                   2,528
+  potato_late_blight                                               2,750
+  raspberry_fire_blight                                               31
+  raspberry_gray_mold                                                 38
+  raspberry_healthy                                                2,522
+  raspberry_spot                                                      18
+  raspberry_yellow_rust                                               36
+  rice                                                               251
+  rice_blast                                                          65
+  rice_rice_blast                                                     83
+  rice_rice_sheath_blight                                             72
+  rice_sheath_blight                                                 170
+  soybean_bacterial_blight                                            89
+  soybean_brown_spot                                                  61
+  soybean_downy_mildew                                               141
+  soybean_frog_eye_spot                                              212
+  soybean_healthy                                                  2,827
+  soybean_mosaic                                                     115
+  soybean_rust                                                       117
+  squash_healthy                                                     407
+  squash_powdery_mildew                                            2,561
+  strawberry_anthracnose                                              98
+  strawberry_healthy                                               2,569
+  strawberry_scorch                                                2,292
+  tobacco                                                             70
+  tobacco_mosaic_virus                                                49
+  tobacco_tobacco_blue_mold                                           58
+  tobacco_tobacco_brown_spot                                          61
+  tobacco_tobacco_frogeye_spot                                        21
+  tobacco_tobacco_mosaic_virus                                        41
+  tomato_bacterial_spot                                            2,498
+  tomato_black_spot                                                  108
+  tomato_early_blight                                              2,813
+  tomato_healthy                                                   3,430
+  tomato_late_blight                                               2,765
+  tomato_mold                                                      2,716
+  tomato_mosaic_virus                                              2,473
+  tomato_septoria_spot                                             2,528
+  tomato_spider_mites_two-spotted_spider_mite                        500
+  tomato_spider_mites_two_spotted_spider_mite                      1,676
+  tomato_target_spot                                               2,287
+  tomato_two_spotted_spider_mites                                      2
+  tomato_yellow_curl_virus                                         5,348
+  tomato_yellow_virus                                                 75
+  wheat_blackpoint                                                 1,303
+  wheat_fusariumfootrot                                            1,248
+  wheat_healthyleaf                                                1,250
+  wheat_leafblight                                                 1,336
+  wheat_wheat_bacterial_streak_(black_chaff)                          73
+  wheat_wheat_bacterial_streak_(black_chaff)_black_chaff_()           26
+  wheat_wheat_bacterial_streak_(black_chaff)black_chaff_()            16
+  wheat_wheat_head_scab                                              279
+  wheat_wheat_loose_smut                                             191
+  wheat_wheat_powdery_mildew                                         262
+  wheat_wheat_rust                                                   128
+  wheat_wheat_septoria_blotch                                         79
+  wheat_wheat_septoria_blotch_blotch_()                              106
+  wheat_wheat_septoria_blotchseptoria_()                              16
+  wheat_wheat_stem_rust                                              140
+  wheat_wheat_stripe_rust                                            328
+  wheat_wheatblast                                                 1,171
+  zucchini_yellow_mosaic_virus                                        83
+  zucchini_zucchini_bacterial_wilt                                    69
+  zucchini_zucchini_downy_mildew                                      43
+  zucchini_zucchini_powdery_mildew                                   203
+  zucchini_zucchini_yellow_mosaic_virus                               95
+
+9. FILENAME PREFIX COUNTS (TOP 25)
+------------------------------------------------------------------------
+  new                    69,953
+  cassava                21,397
+  plantvillage           20,624
+  plantwild              11,942
+  plantseg                9,539
+  wheat                   7,040
+  plantdoc                2,560
+  tomatoleaf                984
+  soybean                   207
+  banana                    165
+  zucchini                   78
+  cabbage                    41
+  pepper                     41
+  blueberry                  28
+  peach                      27
+  tobacco                    27
+  raspberry                  24
+  plum                       19
+  coffee                     17
+  eggplant                   16
+  broccoli                   14
+  carrot                      6
+  cauliflower                 2
+
+10. AMBIGUITIES & DATA QUALITY NOTES REQUIRING MANUAL VERIFICATION
+------------------------------------------------------------------------
+  1. Near-duplicate / inconsistent class folder names despite README normalization claims:
+     - pepper_,_bell_bacterial_spot (1,394) vs pepper_bell_bacterial_spot (997) vs pepper_bell_bell_bacterial_spot (70)
+     - pepper_,_bell_healthy (1,008) vs pepper_bell_healthy (1,478)
+     - cherry_(including_sour)_healthy (2,282) vs cherry_healthy (338)
+     - cherry_(including_sour)_powdery_mildew (2,104) vs cherry_powdery_mildew (108)
+     - corn_(maize)_healthy (2,324) vs corn_healthy (156)
+     - tomato_spider_mites_two-spotted_spider_mite (500) vs tomato_spider_mites_two_spotted_spider_mite (1,676) vs tomato_two_spotted_spider_mites (2)
+     - wheat_wheat_bacterial_streak_(black_chaff) has 3 similar folder names (73 / 26 / 16)
+     - wheat_wheat_septoria_blotch has 3 similar folder names (79 / 106 / 16)
+     - zucchini_yellow_mosaic_virus (83) vs zucchini_zucchini_yellow_mosaic_virus (95)
+     - Search-engine suffix leftovers: cabbage_cabbage_black_rot_bing_-_copy (1),
+       carrot_carrot_cercospora_blight_bing (17), peach_rust_bing (8)
+  2. Crop-only class folders with no disease/healthy indicator (e.g., banana: 243,
+     basil: 588, bean: 257, broccoli: 269, cabbage: 457, cauliflower: 192,
+     celery: 210, coffee: 138, cucumber: 345, eggplant: 240, garlic: 227,
+     ginger: 175, lettuce: 242, maple: 316, pepper_bell: 295, plum: 323,
+     rice: 251, tobacco: 70). Verify whether these represent healthy or mixed/unlabeled leaves.
+  3. metadata.csv has crop='unknown' for 12,197 rows (includes plantseg entries with
+     disease strings ending in '_baidu').
+  4. Extreme class imbalance (1 image in cabbage_cabbage_black_rot_bing_-_copy vs
+     13,158 images in cassava_mosaic_disease).
+  5. Potential source overlap: 'new_plant_diseases' (69,953) and 'plantvillage' (20,624)
+     coexist; README claims MD5 deduplication was performed, but verify no near-duplicate
+     or augmented leakage across future train/val/test splits.
+  6. 2 RGBA PNG images exist among 144,751 images; ensure RGB conversion during loading.
+  7. Exclude .cache/huggingface/ completely when building manifests.

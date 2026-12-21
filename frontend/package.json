@@ -1,0 +1,9 @@
+{
+  "name": "plant-disease-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "React.js frontend skeleton for Plant Disease Detection and Severity Grading",
+  "scripts": {},
+  "dependencies": {},
+  "devDependencies": {}
+}

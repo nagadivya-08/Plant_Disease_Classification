@@ -1,0 +1,172 @@
+# ==============================================================================
+# Phase 2 — Centralized Training & Evaluation Configuration
+# Target execution environment: Kaggle GPU Notebooks (configurable for local)
+# DO NOT hardcode Windows paths here; override via CLI flags or notebook cell.
+# ==============================================================================
+
+experiment:
+  name: "agri_foundation_phase2"
+  seed: 42
+  num_classes: 155
+  deterministic: true
+  # Set to false for maximum GPU throughput on non-benchmark runs
+  cudnn_benchmark: false
+
+paths:
+  # Kaggle input root containing the Agri-Foundation-145k dataset (has `data/...`)
+  # Update `<your-agri-dataset-slug>` after attaching the dataset on Kaggle.
+  data_root: "/kaggle/input/<your-agri-dataset-slug>"
+  # Kaggle input folder containing the frozen Phase 1.5 CSV manifests
+  # Update `<your-manifests-dataset-slug>` after attaching the manifests on Kaggle.
+  manifest_dir: "/kaggle/input/<your-manifests-dataset-slug>"
+  # Kaggle working directory output root
+  output_dir: "/kaggle/working/plant_disease_phase2"
+
+  # Frozen Phase 1.5 manifest filenames (DO NOT modify)
+  train_manifest: "classification_train.csv"
+  val_manifest: "classification_validation.csv"
+  test_manifest: "classification_internal_test.csv"
+  external_plantdoc_manifest: "classification_external_eval_plantdoc.csv"
+
+  # Optional: auto-resolve `release_path` with or without leading `data/`
+  # Set `verify_paths_on_startup: true` to fail early / report missing files.
+  verify_paths_on_startup: true
+  max_missing_ratio_allowed: 0.0
+
+data:
+  # Default worker count (Kaggle typically provides 2-4 CPU cores)
+  num_workers: 2
+  pin_memory: true
+  persistent_workers: true
+  prefetch_factor: 2
+  # Action on unreadable/corrupt image during training: "skip_and_log" or "raise"
+  corrupt_image_policy: "skip_and_log"
+  # Augmentation parameters (applied ONLY to training split)
+  augmentation:
+    random_resized_crop_scale: [0.7, 1.0]
+    random_horizontal_flip: true
+    random_vertical_flip: true
+    random_rotation_deg: 20
+    color_jitter:
+      brightness: 0.2
+      contrast: 0.2
+      saturation: 0.2
+      hue: 0.02
+    random_erasing_p: 0.1
+  # Optional WeightedRandomSampler (set false when using class-weighted loss)
+  use_weighted_sampler: false
+
+training:
+  epochs: 20
+  # Default batch size (overridden per model below if needed for GPU VRAM)
+  batch_size: 32
+  grad_accum_steps: 1
+  mixed_precision: true       # Uses torch.amp.autocast('cuda') only when CUDA available
+  amp_dtype: "float16"        # "float16" (T4/P100) or "bfloat16" (A100/H100)
+  max_grad_norm: 1.0
+  # Metric for best-checkpoint selection & early stopping: "val_macro_f1" or "val_loss"
+  monitor_metric: "val_macro_f1"
+  monitor_mode: "max"
+  early_stopping_patience: 5
+  early_stopping_min_delta: 0.0005
+  log_interval_steps: 100
+  save_last_checkpoint: true
+
+loss:
+  # Class imbalance handling:
+  #   "none"          -> standard CrossEntropyLoss
+  #   "sqrt_inverse"  -> 1 / sqrt(freq), normalized to mean=1 (recommended default)
+  #   "inverse"       -> 1 / freq, normalized (aggressive for 13158:1 ratio)
+  #   "effective_num" -> Cui et al. (1 - beta) / (1 - beta^n)
+  class_weight_mode: "sqrt_inverse"
+  effective_num_beta: 0.9999
+  label_smoothing: 0.05
+  # Cap maximum per-class weight to stabilize gradients on extremely_low classes (n=1..5)
+  max_class_weight: 10.0
+
+optimizer:
+  name: "adamw"               # "adamw" or "sgd"
+  lr: 3.0e-4
+  weight_decay: 1.0e-2
+  betas: [0.9, 0.999]
+  momentum: 0.9               # Used only if name == "sgd"
+
+scheduler:
+  name: "cosine_warmup"       # "cosine_warmup", "cosine", "plateau", "step", or "none"
+  warmup_epochs: 2
+  min_lr: 1.0e-6
+  plateau_factor: 0.5
+  plateau_patience: 2
+  step_size: 7
+  step_gamma: 0.1
+
+evaluation:
+  batch_size: 64
+  # Inference latency benchmark settings (single image / batch size 1)
+  latency_warmup_runs: 10
+  latency_measure_runs: 50
+  # Keep PlantDoc strictly isolated for final evaluation AFTER model selection
+  external_eval_stage_enabled: true
+  # Behavior for classes present in PlantDoc but absent from the 155 internal labels
+  # (specifically: `corn_blight`, `tomato_yellow_virus`)
+  external_unknown_class_policy: "skip_and_report"
+
+# Per-architecture settings (image size, pretrained flag, optional LR/batch overrides)
+models:
+  resnet50:
+    enabled: true
+    pretrained: true
+    image_size: 224
+    resize_size: 256
+    batch_size: 64
+    lr: 3.0e-4
+    weight_decay: 1.0e-2
+    dropout: 0.2
+    mean: [0.485, 0.456, 0.406]
+    std: [0.229, 0.224, 0.225]
+    backend: "torchvision"
+    weights_name: "IMAGENET1K_V2"
+
+  efficientnetv2_s:
+    enabled: true
+    pretrained: true
+    # Native EfficientNetV2-S eval size is 384 (use 256/300 if VRAM or runtime limited)
+    image_size: 300
+    resize_size: 332
+    batch_size: 32
+    lr: 3.0e-4
+    weight_decay: 1.0e-2
+    dropout: 0.3
+    mean: [0.485, 0.456, 0.406]
+    std: [0.229, 0.224, 0.225]
+    backend: "torchvision"
+    weights_name: "IMAGENET1K_V1"
+
+  convnext_tiny:
+    enabled: true
+    pretrained: true
+    image_size: 224
+    resize_size: 236
+    batch_size: 32
+    lr: 2.0e-4
+    weight_decay: 5.0e-2
+    dropout: 0.0
+    mean: [0.485, 0.456, 0.406]
+    std: [0.229, 0.224, 0.225]
+    backend: "torchvision"
+    weights_name: "IMAGENET1K_V1"
+
+  vit_s16:
+    enabled: true
+    pretrained: true
+    image_size: 224
+    resize_size: 248
+    batch_size: 32
+    lr: 1.0e-4
+    weight_decay: 5.0e-2
+    dropout: 0.1
+    # Standard ViT ImageNet normalization (verify against timm model default_cfg)
+    mean: [0.5, 0.5, 0.5]
+    std: [0.5, 0.5, 0.5]
+    backend: "timm"
+    timm_model_name: "vit_small_patch16_224"

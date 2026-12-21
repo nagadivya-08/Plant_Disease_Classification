@@ -1,0 +1,8 @@
+# Plant Disease Detection and Severity Grading — Backend Dependencies
+# Placeholder file only. Do not assume pinned versions before environment setup.
+#
+# Planned core technology stack:
+# - Python
+# - PyTorch (torch, torchvision)
+# - OpenCV (opencv-python)
+# - FastAPI (fastapi, uvicorn)

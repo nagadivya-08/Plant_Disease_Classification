@@ -1,0 +1,181 @@
+PHASE 1.1 — PLANTSEG DATASET INSPECTION REPORT
+========================================================================
+Dataset Path (from dataset_config.PLANTSEG_DATASET_PATH): E:\Datasets\plant_seg
+Inspection Mode: Read-only (no files modified, copied, or moved)
+
+1. SUMMARY STATISTICS
+------------------------------------------------------------------------
+Total directories:             14
+Total files (all):             468
+Total image files (incl masks):468
+  - Raw RGB photos (.jpg):     234 (847.78 MB)
+  - Segmentation masks (.png): 234 (10.02 MB)
+Total dataset size:            857.80 MB (899,470,961 bytes)
+Inaccessible files/folders:    0
+Metadata files (CSV/JSON/TXT): 0
+Archive files:                 0
+
+2. DIRECTORY STRUCTURE (COMPLETE)
+------------------------------------------------------------------------
+plant_seg/
+├── beet/
+│   ├── disease_segmentation/
+│   │   ├── images/  (56 .jpg)
+│   │   └── masks/   (56 .png)
+│   └── leaves_segmentation/
+│       ├── images/  (45 .jpg)
+│       └── masks/   (45 .png)
+└── rye/
+    ├── disease_segmentation/
+    │   ├── images/  (95 .jpg)
+    │   └── masks/   (95 .png)
+    └── leaves_segmentation/
+        ├── images/  (38 .jpg)
+        └── masks/   (38 .png)
+
+3. SPECIES & TASK BREAKDOWN
+------------------------------------------------------------------------
+
+Species: beet
+  [leaves_segmentation]
+    Images: 45 ({'RGB': 45}), Masks: 45 ({'L': 45}), Stem matches: 45/45
+    Raw size mismatches: 3 (resolved by EXIF transpose: 3/3)
+    Images with EXIF Orientation not in (None, 1): 11
+    Top image sizes (raw WxH): {'2560x1920': 33, '1920x4160': 5, '4000x3000': 5, '1920x2560': 1, '4160x1920': 1}
+    Within-task MD5 duplicate images: []
+    Mask foreground (>=1 via nonzero_pct): min=1.815%, median=47.334%, mean=52.986%, max=99.948%
+    Mask anti-aliased gray pixels (1..127 / 128..254): median=0.056% / 0.056%, max=0.174% / 0.181%
+    Mask exact 255 pixels: min=1.786%, median=47.153%, max=99.948%
+    Representative sample inspection (after EXIF transpose):
+      stem=1: fg(>=128)=16.92%, mid(1..254)=0.09%, fg_rgb=[161.4, 189.8, 111.5], bg_rgb=[113.9, 113.0, 116.6], approx_components=1, exif_fixed=False
+      stem=2: fg(>=128)=24.86%, mid(1..254)=0.12%, fg_rgb=[116.2, 147.5, 71.4], bg_rgb=[80.6, 112.1, 49.3], approx_components=1, exif_fixed=False
+      stem=3: fg(>=128)=68.04%, mid(1..254)=0.1%, fg_rgb=[139.5, 161.4, 67.8], bg_rgb=[83.2, 99.0, 25.6], approx_components=1, exif_fixed=False
+      stem=4: fg(>=128)=95.16%, mid(1..254)=0.03%, fg_rgb=[76.4, 92.8, 41.7], bg_rgb=[34.4, 42.1, 34.7], approx_components=1, exif_fixed=False
+      stem=9: fg(>=128)=67.94%, mid(1..254)=0.07%, fg_rgb=[126.8, 149.6, 92.5], bg_rgb=[84.0, 105.1, 51.8], approx_components=1, exif_fixed=False
+  [disease_segmentation]
+    Images: 56 ({'RGB': 56}), Masks: 56 ({'L': 56}), Stem matches: 56/56
+    Raw size mismatches: 4 (resolved by EXIF transpose: 4/4)
+    Images with EXIF Orientation not in (None, 1): 13
+    Top image sizes (raw WxH): {'2560x1920': 42, '4000x3000': 8, '1920x4160': 5, '4160x1920': 1}
+    Within-task MD5 duplicate images: [['sick_65', 'sick_39']]
+    Mask foreground (>=1 via nonzero_pct): min=0.084%, median=5.869%, mean=9.549%, max=62.603%
+    Mask anti-aliased gray pixels (1..127 / 128..254): median=0.077% / 0.079%, max=0.352% / 0.357%
+    Mask exact 255 pixels: min=0.08%, median=5.66%, max=62.133%
+    Representative sample inspection (after EXIF transpose):
+      stem=sick_12: fg(>=128)=1.49%, mid(1..254)=0.03%, fg_rgb=[149.8, 169.5, 90.7], bg_rgb=[95.3, 105.6, 48.4], approx_components=1, exif_fixed=False
+      stem=sick_28: fg(>=128)=6.13%, mid(1..254)=0.14%, fg_rgb=[79.0, 105.3, 49.9], bg_rgb=[56.4, 96.3, 35.9], approx_components=7, exif_fixed=False
+      stem=sick_40: fg(>=128)=4.88%, mid(1..254)=0.19%, fg_rgb=[77.5, 101.9, 50.3], bg_rgb=[99.7, 129.6, 70.5], approx_components=25, exif_fixed=False
+      stem=sick_59: fg(>=128)=2.91%, mid(1..254)=0.09%, fg_rgb=[86.1, 90.0, 44.9], bg_rgb=[74.0, 90.3, 41.3], approx_components=12, exif_fixed=False
+      stem=sick_70: fg(>=128)=11.05%, mid(1..254)=0.38%, fg_rgb=[179.4, 204.9, 95.7], bg_rgb=[144.8, 173.7, 88.3], approx_components=42, exif_fixed=False
+  [leaves vs disease MD5 image overlap]: 40 unique images
+    Sample pairs (leaf_stem, disease_stem): [['37', 'sick_29'], ['27', 'sick_33'], ['16', 'sick_37'], ['43', 'sick_58'], ['15', 'sick_70'], ['2', 'sick_55'], ['11', 'sick_34'], ['17', 'sick_24'], ['22', 'sick_12'], ['36', 'sick_54']]
+
+Species: rye
+  [leaves_segmentation]
+    Images: 38 ({'RGB': 38}), Masks: 38 ({'L': 38}), Stem matches: 38/38
+    Raw size mismatches: 2 (resolved by EXIF transpose: 2/2)
+    Images with EXIF Orientation not in (None, 1): 2
+    Top image sizes (raw WxH): {'6000x4000': 22, '3648x2736': 16}
+    Within-task MD5 duplicate images: []
+    Mask foreground (>=1 via nonzero_pct): min=0.362%, median=3.642%, mean=7.359%, max=27.766%
+    Mask anti-aliased gray pixels (1..127 / 128..254): median=0.018% / 0.02%, max=0.062% / 0.071%
+    Mask exact 255 pixels: min=0.355%, median=3.608%, max=27.711%
+    Representative sample inspection (after EXIF transpose):
+      stem=IMG_0809: fg(>=128)=0.36%, mid(1..254)=0.01%, fg_rgb=[114.3, 136.8, 129.8], bg_rgb=[87.2, 93.2, 84.7], approx_components=2, exif_fixed=True
+      stem=IMG_0835: fg(>=128)=2.62%, mid(1..254)=0.02%, fg_rgb=[166.4, 161.5, 127.1], bg_rgb=[108.4, 104.2, 90.0], approx_components=1, exif_fixed=False
+      stem=IMG_0845: fg(>=128)=3.62%, mid(1..254)=0.04%, fg_rgb=[184.4, 144.9, 96.2], bg_rgb=[98.9, 97.2, 85.0], approx_components=2, exif_fixed=False
+      stem=P1010151: fg(>=128)=0.47%, mid(1..254)=0.01%, fg_rgb=[172.3, 134.6, 76.0], bg_rgb=[92.4, 99.6, 92.0], approx_components=1, exif_fixed=False
+      stem=P1010164: fg(>=128)=0.87%, mid(1..254)=0.02%, fg_rgb=[132.8, 126.7, 38.3], bg_rgb=[108.4, 113.6, 88.1], approx_components=1, exif_fixed=False
+  [disease_segmentation]
+    Images: 95 ({'RGB': 95}), Masks: 95 ({'L': 95}), Stem matches: 95/95
+    Raw size mismatches: 35 (resolved by EXIF transpose: 35/35)
+    Images with EXIF Orientation not in (None, 1): 35
+    Top image sizes (raw WxH): {'3200x2400': 61, '3648x2736': 33, '2400x3200': 1}
+    Within-task MD5 duplicate images: []
+    Mask foreground (>=1 via nonzero_pct): min=0.0%, median=1.291%, mean=2.117%, max=9.88%
+    Mask anti-aliased gray pixels (1..127 / 128..254): median=0.075% / 0.075%, max=0.288% / 0.29%
+    Mask exact 255 pixels: min=0.0%, median=1.131%, max=9.603%
+    Representative sample inspection (after EXIF transpose):
+      stem=sick_0: fg(>=128)=0.71%, mid(1..254)=0.04%, fg_rgb=[137.8, 132.0, 33.2], bg_rgb=[73.2, 103.6, 38.3], approx_components=12, exif_fixed=False
+      stem=sick_132: fg(>=128)=4.39%, mid(1..254)=0.36%, fg_rgb=[153.3, 126.8, 50.7], bg_rgb=[82.7, 94.4, 38.0], approx_components=125, exif_fixed=True
+      stem=sick_167: fg(>=128)=0.39%, mid(1..254)=0.07%, fg_rgb=[178.7, 168.6, 89.8], bg_rgb=[106.7, 126.3, 71.8], approx_components=93, exif_fixed=False
+      stem=sick_45: fg(>=128)=2.85%, mid(1..254)=0.26%, fg_rgb=[168.2, 130.0, 50.3], bg_rgb=[71.5, 85.5, 35.1], approx_components=120, exif_fixed=True
+      stem=sick_98: fg(>=128)=1.23%, mid(1..254)=0.19%, fg_rgb=[172.8, 139.2, 56.8], bg_rgb=[89.3, 98.1, 60.9], approx_components=151, exif_fixed=False
+  [leaves vs disease MD5 image overlap]: 0 unique images
+
+4. EMPIRICAL MASK ASSESSMENT (LEAF VS DISEASE MASKS)
+------------------------------------------------------------------------
+Mask format: All 234 masks are single-channel 8-bit grayscale (mode='L', dtype=uint8).
+Pixel values: NOT strictly binary {0, 255}; masks contain anti-aliased edge values
+across 0..255 (typically <0.4% of image pixels lie in 1..254, concentrated along mask
+boundaries). Thresholding (e.g., >=128) will be needed when converting to binary masks.
+
+Empirical distinction observed from representative samples:
+  - leaves_segmentation masks:
+    * Beet: Typically 1 connected component covering a large fraction of the frame
+      (median 47.33% nonzero, mean 52.99%) with greener foreground RGB than background.
+    * Rye: Typically 1-2 connected components covering thin leaf blades
+      (median 3.64% nonzero, mean 7.36%).
+  - disease_segmentation masks:
+    * Beet: Typically multiple smaller components (1-42 sampled), median 5.87% nonzero.
+    * Rye: Many small scattered components (12-151 sampled), median 1.29% nonzero,
+      generally warmer/browner/yellower (higher R relative to G) than background.
+  Conclusion: BOTH leaf masks and disease-region masks appear to be present,
+  consistent with folder names, though visual spot-checking on overlay images
+  is recommended before training because pixel-level semantics are not documented
+  in any README or metadata file.
+
+5. CROSS-TASK PAIRING & CONTAINMENT CHECK
+------------------------------------------------------------------------
+  - Beet:
+    * Filename stems between leaves_segmentation and disease_segmentation: 0 matches
+      (leaves use numeric stems like '1', '2'; disease uses 'sick_12', 'sick_55').
+    * MD5 byte-exact image matches: 40 unique images appear in BOTH folders
+      (41 pairs total because sick_39 and sick_65 share the same image MD5).
+    * Mask containment across the 41 MD5-matched beet pairs (threshold >=128):
+        % of disease pixels inside leaf mask: min=7.00%, median=92.55%, mean=82.54%, max=100.00%
+        disease_px / leaf_px (%):             min=0.22%, median=15.67%, mean=43.37%, max=767.50%
+    * Duplicate inside beet/disease_segmentation: sick_39 and sick_65 have identical
+      JPG MD5s, but DIFFERENT masks (nz>=128: 108,573 vs 61,339 pixels).
+  - Rye:
+    * Filename stem matches: 0
+    * MD5 exact matches:     0
+    * leaves_segmentation (38) and disease_segmentation (95) are completely disjoint.
+    * Empty mask detected:   rye/disease_segmentation/masks/sick_117.png (0 nonzero pixels).
+
+6. EXISTING DATASET SPLITS
+------------------------------------------------------------------------
+NONE. No train/val/test folders and no split metadata files exist.
+
+7. AMBIGUITIES & ISSUES REQUIRING MANUAL VERIFICATION
+------------------------------------------------------------------------
+  1. CRITICAL — Beet disease masks exceeding/outside leaf masks:
+     In several MD5-matched beet pairs (e.g., leaf=14 vs sick_15: dis/leaf=112.53%,
+     dis_in_leaf=75.38%; max dis/leaf=767.50%; min dis_in_leaf=7.00%), disease pixels
+     lie outside or far exceed the leaf mask area. Visually inspect overlays to check
+     whether leaves_segmentation annotates a single leaf while disease_segmentation
+     annotates lesions on multiple leaves (or if any masks are misaligned).
+  2. CRITICAL — Identity vs Agri-Foundation 'plantseg' subset:
+     This dataset only contains 'beet' and 'rye' (234 photos total). Agri-Foundation-145k
+     lists 10,983 images with source='plantseg' and zero 'beet'/'rye' labels.
+     Verify whether a broader PlantSeg benchmark dataset was intended or if this
+     beet/rye dataset is the intended segmentation source.
+  3. CRITICAL — Small size & only 2 crops for segmentation:
+     Only 83 leaf-mask images (45 beet + 38 rye) and 151 disease-mask images (56 beet +
+     95 rye). No tomato/apple/potato/wheat/corn segmentation masks exist here.
+  4. EXIF Orientation Handling:
+     44 image/mask pairs (3 beet leaves, 4 beet disease, 2 rye leaves, 35 rye disease)
+     have swapped raw width/height relative to their masks, and 100% align after
+     EXIF transpose. Also note beet contains additional EXIF-rotated images (e.g. 180 deg).
+     Every loader MUST apply EXIF transpose to RGB images (not masks) before pairing.
+  5. Empty mask: rye/disease_segmentation/masks/sick_117.png has 0 foreground pixels.
+     Verify whether it represents a healthy leaf or a missing annotation.
+  6. Duplicate image with differing masks: beet/disease_segmentation sick_39 & sick_65
+     share identical JPG MD5s but different masks (108,573 vs 61,339 foreground px).
+  7. Non-binary masks: Grayscale values span 0..255 due to anti-aliasing along edges.
+     Confirm appropriate binarization threshold (>=128 recommended as initial candidate).
+  8. No documentation or disease-type labels: Neither README nor disease class names
+     (e.g., rust, Cercospora, powdery mildew) are provided for beet or rye.
+  9. Disjoint rye images: Rye has no paired leaf+disease ground truth on the same image.
+ 10. High resolution images: Photos are up to 6000x4000 (24 MP), which will require
+     resizing/tiling strategy during preprocessing.
