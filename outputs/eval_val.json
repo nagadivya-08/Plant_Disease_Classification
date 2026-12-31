@@ -1,0 +1,18 @@
+{
+  "plant": {
+    "accuracy": 1.0,
+    "macro_TPR": 1.0,
+    "labels_missing_from_library": []
+  },
+  "disease": {
+    "accuracy": 0.6666666666666666,
+    "macro_TPR": 0.6666666666666666,
+    "labels_missing_from_library": []
+  },
+  "level": {
+    "accuracy": 0.6666666666666666,
+    "macro_TPR": 0.6666666666666666,
+    "labels_missing_from_library": []
+  },
+  "All_accuracy": 0.6666666666666666
+}

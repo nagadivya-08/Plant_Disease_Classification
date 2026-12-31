@@ -1,0 +1,8 @@
+torch>=2.4
+torchvision>=0.19
+numpy
+pillow
+opencv-python>=4.10
+scikit-learn
+streamlit
+pytest
